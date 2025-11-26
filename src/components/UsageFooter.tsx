@@ -141,7 +141,7 @@ const UsageFooter: React.FC<UsageFooterProps> = ({
   // 无数据时不显示
   if (usageDataList.length === 0) return null;
 
-  const autoTokenApplied =
+  const hasAutoToken =
     typeof window !== "undefined" &&
     Boolean((window as any).__CC_SWITCH_TOKENS__?.apiToken);
 
@@ -166,7 +166,7 @@ const UsageFooter: React.FC<UsageFooterProps> = ({
       <div className="flex flex-col gap-1 text-xs flex-shrink-0">
         {/* 第一行：刷新时间 + 刷新按钮 */}
         <div className="flex items-center gap-2 justify-end">
-          {autoTokenApplied && (
+          {hasAutoToken && (
             <span className="rounded-full bg-emerald-50 px-1.5 py-0.5 text-[10px] font-medium text-emerald-700 ring-1 ring-emerald-200 dark:bg-emerald-900/30 dark:text-emerald-200 dark:ring-emerald-800">
               {t("usage.autoToken")}
             </span>
@@ -244,7 +244,7 @@ const UsageFooter: React.FC<UsageFooterProps> = ({
           {t("usage.planUsage")}
         </span>
         <div className="flex items-center gap-2">
-          {autoTokenApplied && (
+          {hasAutoToken && (
             <span className="rounded-full bg-emerald-50 px-2 py-0.5 text-[11px] font-medium text-emerald-700 ring-1 ring-emerald-200 dark:bg-emerald-900/30 dark:text-emerald-200 dark:ring-emerald-800">
               {t("usage.autoToken")}
             </span>
