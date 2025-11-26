@@ -81,6 +81,10 @@ serial_test = "3"
 tempfile = "3"
 
 [[bin]]
+name = "cc-switch"
+path = "src/main.rs"
+
+[[bin]]
 name = "cc-switch-server"
 path = "src/bin/server.rs"
 required-features = ["web-server"]
